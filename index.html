@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>열화학반응식과 헤스의 법칙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root, [data-theme="light"] {
+  --color-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #f9fafc;
+  --color-surface-offset: #eef1f8;
+  --color-border: #dde2ef;
+  --color-divider: #e8ecf5;
+  --color-text: #1a1e2e;
+  --color-text-muted: #6b7490;
+  --color-text-faint: #a9b2cc;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-highlight: #dbeafe;
+  --color-success: #16a34a;
+  --color-success-highlight: #dcfce7;
+  --color-error: #dc2626;
+  --color-error-highlight: #fee2e2;
+  --color-warning: #d97706;
+  --color-warning-highlight: #fef3c7;
+  --color-exo: #7c3aed;
+  --color-exo-highlight: #ede9fe;
+  --color-endo: #0891b2;
+  --color-endo-highlight: #cffafe;
+  --shadow-sm: 0 1px 3px rgba(30,40,80,0.08);
+  --shadow-md: 0 4px 16px rgba(30,40,80,0.10);
+  --shadow-lg: 0 8px 32px rgba(30,40,80,0.13);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --font-body: 'Noto Sans KR', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --transition: 200ms cubic-bezier(0.16,1,0.3,1);
+}
+[data-theme="dark"] {
+  --color-bg: #0f1117;
+  --color-surface: #181c27;
+  --color-surface-2: #1e2230;
+  --color-surface-offset: #252a38;
+  --color-border: #2e3448;
+  --color-divider: #252a38;
+  --color-text: #e2e6f0;
+  --color-text-muted: #8892a8;
+  --color-text-faint: #4a526a;
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-primary-highlight: #1e3a5f;
+  --color-success: #4ade80;
+  --color-success-highlight: #14532d;
+  --color-error: #f87171;
+  --color-error-highlight: #7f1d1d;
+  --color-warning: #fbbf24;
+  --color-warning-highlight: #78350f;
+  --color-exo: #a78bfa;
+  --color-exo-highlight: #3b1f6e;
+  --color-endo: #22d3ee;
+  --color-endo-highlight: #0e4d5c;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+button { cursor: pointer; font-family: var(--font-body); }
+/* HEADER */
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-primary);
+}
+.header-logo svg { width: 28px; height: 28px; }
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-btn {
+  background: none;
+  border: none;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: all var(--transition);
+}
+.nav-btn:hover, .nav-btn.active {
+  background: var(--color-primary-highlight);
+  color: var(--color-primary);
+}
+.theme-toggle {
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+  margin-left: 8px;
+}
+.theme-toggle:hover { background: var(--color-border); }
+/* MAIN LAYOUT */
+.main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+/* SECTIONS */
+.section { display: none; }
+.section.active { display: block; }
+/* CARDS */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-desc {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+/* BADGE */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.badge-exo { background: var(--color-exo-highlight); color: var(--color-exo); }
+.badge-endo { background: var(--color-endo-highlight); color: var(--color-endo); }
+/* FORMULA DISPLAY */
+.formula-box {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin: 10px 0;
+  line-height: 2;
+  text-align: center;
+}
+/* ENERGY DIAGRAM */
+.diagram-wrap {
+  position: relative;
+  width: 100%;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+/* CONTROLS */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+.control-group { display: flex; flex-direction: column; gap: 4px; }
+.control-group label { font-size: 12px; font-weight: 600; color: var(--color-text-muted); }
+.control-group input[type=range] {
+  width: 160px;
+  accent-color: var(--color-primary);
+}
+.input-num {
+  width: 80px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-align: center;
+  transition: border-color var(--transition);
+}
+.input-num:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.select-input {
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-hover); }
+.btn-outline {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+.btn-outline:hover { border-color: var(--color-primary); color: var(--color-primary); }
+/* RESULT BOX */
+.result-box {
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 14px;
+  margin-top: 12px;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+.result-exo { background: var(--color-exo-highlight); border-color: var(--color-exo); color: var(--color-exo); }
+.result-endo { background: var(--color-endo-highlight); border-color: var(--color-endo); color: var(--color-endo); }
+.result-neutral { background: var(--color-surface-offset); border-color: var(--color-border); color: var(--color-text-muted); }
+/* GRID */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+/* PAGE TITLE */
+.page-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.page-sub { font-size: 14px; color: var(--color-text-muted); margin-bottom: 24px; }
+/* STEPS / QUIZ */
+.step-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+.step-item:last-child { border-bottom: none; }
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary-highlight);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-content { flex: 1; }
+.step-content strong { display: block; margin-bottom: 4px; font-size: 14px; }
+.step-content p { font-size: 13px; color: var(--color-text-muted); line-height: 1.7; }
+/* HESS ARROWS */
+.hess-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 0;
+  align-items: center;
+  padding: 24px;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  min-height: 220px;
+}
+.hess-box {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+.hess-box.highlight { border-color: var(--color-primary); background: var(--color-primary-highlight); }
+.hess-arrow-v {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+.hess-arrow-h {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  text-align: center;
+  padding: 4px;
+}
+/* QUIZ */
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 16px;
+  margin-bottom: 8px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  transition: all var(--transition);
+}
+.quiz-option:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-primary-highlight); }
+.quiz-option.correct { border-color: var(--color-success); background: var(--color-success-highlight); color: var(--color-success); font-weight: 600; }
+.quiz-option.wrong { border-color: var(--color-error); background: var(--color-error-highlight); color: var(--color-error); }
+.quiz-feedback {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-top: 4px;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: var(--color-success-highlight); color: var(--color-success); }
+.quiz-feedback.wrong { background: var(--color-error-highlight); color: var(--color-error); }
+/* PROGRESS */
+.progress-bar-wrap {
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-sm);
+  height: 6px;
+  margin: 8px 0 18px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+  transition: width 0.4s ease;
+}
+/* SECTION INTRO */
+.section-intro {
+  background: linear-gradient(135deg, var(--color-primary-highlight), var(--color-surface-offset));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.section-intro-icon {
+  font-size: 36px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.section-intro h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.section-intro p { font-size: 13px; color: var(--color-text-muted); line-height: 1.8; }
+/* Reaction animation */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124,58,237,0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(124,58,237,0); }
+}
+.pulse { animation: pulse-glow 1.5s ease-in-out infinite; }
+/* Tooltip */
+.tooltip-wrap { position: relative; display: inline-block; }
+.tooltip-wrap .tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+}
+.tooltip-wrap:hover .tooltip { display: block; }
+.divider { border: none; border-top: 1px solid var(--color-divider); margin: 20px 0; }
+/* Tab inside section */
+.tab-row { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 6px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.tab-btn.active, .tab-btn:hover { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-highlight); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+/* CANVAS STYLES */
+canvas { display: block; width: 100%; }
+/* Number highlight */
+.num-highlight {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-primary);
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-logo">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="13" fill="currentColor" opacity="0.13"/>
+      <path d="M8 20 Q14 4 20 20" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="14" cy="10" r="2.5" fill="currentColor"/>
+      <line x1="8" y1="20" x2="20" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    열화학 시뮬레이션
+  </div>
+  <nav class="header-nav">
+    <button class="nav-btn active" onclick="showSection('s1', this)">① 열화학반응식</button>
+    <button class="nav-btn" onclick="showSection('s2', this)">② 엔탈피 이해</button>
+    <button class="nav-btn" onclick="showSection('s3', this)">③ 헤스의 법칙</button>
+    <button class="nav-btn" onclick="showSection('s4', this)">④ 확인 문제</button>
+    <button class="theme-toggle" data-theme-toggle aria-label="다크 모드 전환" onclick="toggleTheme()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main class="main">
+
+<!-- ===== SECTION 1: 열화학반응식 ===== -->
+<section id="s1" class="section active">
+  <h1 class="page-title">열화학반응식과 엔탈피</h1>
+  <p class="page-sub">화학 반응에서 방출하거나 흡수하는 열에너지를 엔탈피(ΔH)로 표현하는 방법을 알아봅니다.</p>
+
+  <div class="section-intro">
+    <div class="section-intro-icon">🔥</div>
+    <div>
+      <h2>열화학반응식이란?</h2>
+      <p>반응물과 생성물의 엔탈피 변화(ΔH)를 함께 나타낸 화학 반응식입니다.<br>
+      <strong>발열 반응</strong>: ΔH &lt; 0 (에너지 방출, 주변 온도 상승)<br>
+      <strong>흡열 반응</strong>: ΔH &gt; 0 (에너지 흡수, 주변 온도 하강)</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- 왼쪽: 반응 선택기 -->
+    <div class="card">
+      <div class="card-title">🧪 반응 선택기</div>
+      <div class="card-desc">아래에서 반응을 선택하거나, 직접 ΔH 값을 조절하여 에너지 다이어그램을 확인하세요.</div>
+
+      <div class="controls" style="flex-direction:column; align-items:stretch;">
+        <div class="control-group">
+          <label>반응 종류</label>
+          <select class="select-input" id="reactionSelect" onchange="onReactionChange()">
+            <option value="combustion">탄소의 연소: C(s) + O₂(g) → CO₂(g)</option>
+            <option value="neutralization">중화 반응: HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)</option>
+            <option value="vaporization">물의 기화: H₂O(l) → H₂O(g)</option>
+            <option value="formation_water">물의 생성: H₂(g) + ½O₂(g) → H₂O(l)</option>
+            <option value="custom">✏️ 직접 입력</option>
+          </select>
+        </div>
+        <div class="control-group" id="customNameWrap" style="display:none;">
+          <label>반응식 이름 (직접 입력)</label>
+          <input type="text" class="input-num" id="customName" style="width:100%;" placeholder="예: A + B → C" value="A + B → C + D">
+        </div>
+        <div class="control-group">
+          <label>ΔH 값 (kJ/mol)</label>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <input type="range" id="deltaHSlider" min="-800" max="800" step="1" value="-393" oninput="onSliderChange()" style="flex:1;">
+            <input type="number" class="input-num" id="deltaHInput" value="-393" onchange="onDeltaHInputChange()">
+          </div>
+        </div>
+        <div id="currentFormula" class="formula-box">
+          C(s) + O₂(g) → CO₂(g) &nbsp; ΔH = <span id="dHDisplay" style="color:var(--color-exo); font-weight:700;">-393 kJ/mol</span>
+        </div>
+        <div id="reactionType" class="result-box result-exo">
+          🔥 <strong>발열 반응</strong>: 에너지를 방출합니다. 생성물이 반응물보다 에너지가 낮습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 에너지 다이어그램 -->
+    <div class="card">
+      <div class="card-title">📊 에너지 다이어그램</div>
+      <div class="card-desc">반응물과 생성물의 상대적 엔탈피 변화를 시각적으로 확인하세요.</div>
+      <div class="diagram-wrap" style="height:260px;">
+        <canvas id="energyCanvas" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 열화학반응식 규칙 -->
+  <div class="card">
+    <div class="card-title">📋 열화학반응식의 표기 규칙</div>
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="showTab('rule', 'r1', this)">계수와 ΔH</button>
+      <button class="tab-btn" onclick="showTab('rule', 'r2', this)">역반응</button>
+      <button class="tab-btn" onclick="showTab('rule', 'r3', this)">상태 표시</button>
+    </div>
+    <div id="r1" class="tab-panel active">
+      <p style="font-size:14px; margin-bottom:12px; color:var(--color-text-muted);">반응식의 계수를 <strong>n배</strong> 하면 ΔH도 <strong>n배</strong>가 됩니다.</p>
+      <div class="controls" style="align-items:center;">
+        <div class="control-group">
+          <label>배율 (n)</label>
+          <input type="range" id="coeffSlider" min="0.5" max="4" step="0.5" value="1" oninput="updateCoeffDemo()">
+        </div>
+        <span id="coeffVal" style="font-family:var(--font-mono); font-weight:700; color:var(--color-primary); font-size:18px;">× 1</span>
+      </div>
+      <div class="formula-box" id="coeffDemo">
+        C(s) + O₂(g) → CO₂(g) &nbsp; ΔH = <span style="color:var(--color-exo); font-weight:700;">-393 kJ/mol</span>
+      </div>
+      <div class="formula-box" id="coeffDemoResult" style="background:var(--color-primary-highlight); border-color:var(--color-primary);">
+        C(s) + O₂(g) → CO₂(g) &nbsp; ΔH = <span style="color:var(--color-primary); font-weight:700;">-393 kJ/mol</span>
+      </div>
+    </div>
+    <div id="r2" class="tab-panel">
+      <p style="font-size:14px; margin-bottom:12px; color:var(--color-text-muted);">역반응의 ΔH는 <strong>부호가 반대</strong>가 됩니다.</p>
+      <div class="formula-box">C(s) + O₂(g) → CO₂(g) &nbsp; ΔH = <span style="color:var(--color-exo); font-weight:700;">-393 kJ/mol</span></div>
+      <div style="text-align:center; padding:8px; font-size:22px; color:var(--color-primary);">⇕ 역반응</div>
+      <div class="formula-box" style="background:var(--color-endo-highlight); border-color:var(--color-endo);">CO₂(g) → C(s) + O₂(g) &nbsp; ΔH = <span style="color:var(--color-endo); font-weight:700;">+393 kJ/mol</span></div>
+    </div>
+    <div id="r3" class="tab-panel">
+      <p style="font-size:14px; margin-bottom:12px; color:var(--color-text-muted);">물질의 상태 (s, l, g, aq)를 반드시 표기해야 합니다. 상변화에도 에너지가 관여합니다.</p>
+      <div style="display:grid; gap:8px;">
+        <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--color-surface-offset); border-radius:var(--radius-sm); font-size:13px;">
+          <span style="background:#e0e7ff;color:#4338ca;padding:2px 8px;border-radius:4px;font-family:var(--font-mono);font-weight:600;">(s)</span>
+          <span>고체 solid</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--color-surface-offset); border-radius:var(--radius-sm); font-size:13px;">
+          <span style="background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:4px;font-family:var(--font-mono);font-weight:600;">(l)</span>
+          <span>액체 liquid</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--color-surface-offset); border-radius:var(--radius-sm); font-size:13px;">
+          <span style="background:#f0fdf4;color:#15803d;padding:2px 8px;border-radius:4px;font-family:var(--font-mono);font-weight:600;">(g)</span>
+          <span>기체 gas</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--color-surface-offset); border-radius:var(--radius-sm); font-size:13px;">
+          <span style="background:#fef9c3;color:#a16207;padding:2px 8px;border-radius:4px;font-family:var(--font-mono);font-weight:600;">(aq)</span>
+          <span>수용액 aqueous solution</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: 엔탈피 이해 ===== -->
+<section id="s2" class="section">
+  <h1 class="page-title">엔탈피(H)와 엔탈피 변화(ΔH)</h1>
+  <p class="page-sub">엔탈피의 개념과 표준 생성 엔탈피를 통해 반응 엔탈피를 계산하는 방법을 학습합니다.</p>
+
+  <div class="section-intro">
+    <div class="section-intro-icon">⚡</div>
+    <div>
+      <h2>엔탈피란?</h2>
+      <p>엔탈피(H)는 일정 압력에서 물질이 가진 열에너지의 총량입니다. 절대값을 알 수 없으므로 <strong>변화량 ΔH = H(생성물) - H(반응물)</strong>를 사용합니다.<br>
+      표준 상태(25°C, 1 atm)에서의 값을 <strong>표준 엔탈피(ΔH°)</strong>라 합니다.</p>
+    </div>
+  </div>
+
+  <!-- 생성 엔탈피 계산기 -->
+  <div class="card">
+    <div class="card-title">🧮 반응 엔탈피 계산기</div>
+    <div class="card-desc">표준 생성 엔탈피를 이용하여 반응 엔탈피를 계산합니다.<br>
+      <strong>ΔH°rxn = Σ ΔH°f(생성물) − Σ ΔH°f(반응물)</strong>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr auto 1fr; gap:16px; align-items:start; margin-bottom:16px;">
+      <!-- 반응물 -->
+      <div>
+        <div style="font-size:12px; font-weight:700; color:var(--color-text-muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.05em;">반응물</div>
+        <div id="reactantList"></div>
+        <button class="btn btn-outline" onclick="addReactant()" style="font-size:12px; padding:6px 12px; margin-top:8px; width:100%;">+ 반응물 추가</button>
+      </div>
+      <!-- 화살표 -->
+      <div style="padding-top:32px; font-size:28px; color:var(--color-text-muted); text-align:center;">→</div>
+      <!-- 생성물 -->
+      <div>
+        <div style="font-size:12px; font-weight:700; color:var(--color-text-muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.05em;">생성물</div>
+        <div id="productList"></div>
+        <button class="btn btn-outline" onclick="addProduct()" style="font-size:12px; padding:6px 12px; margin-top:8px; width:100%;">+ 생성물 추가</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div>
+        <div style="font-size:12px; color:var(--color-text-muted); margin-bottom:4px;">계산된 ΔH°rxn</div>
+        <div class="num-highlight" id="calcDeltaH">— kJ/mol</div>
+      </div>
+      <button class="btn btn-primary" onclick="calcEnthalpy()">🔢 계산하기</button>
+    </div>
+    <div id="calcResult" class="result-box result-neutral" style="margin-top:12px; display:none;"></div>
+    <div id="calcSteps" style="margin-top:14px; display:none;">
+      <div style="font-size:12px; font-weight:700; color:var(--color-text-muted); margin-bottom:8px; text-transform:uppercase;">계산 과정</div>
+      <div id="calcStepsContent" class="formula-box" style="text-align:left; line-height:2.2; font-size:13px;"></div>
+    </div>
+  </div>
+
+  <!-- 엔탈피 데이터 테이블 -->
+  <div class="card">
+    <div class="card-title">📚 주요 표준 생성 엔탈피 (ΔH°f)</div>
+    <div class="card-desc">단체 원소의 표준 생성 엔탈피는 0으로 정합니다.</div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:13px;">
+        <thead>
+          <tr style="background:var(--color-surface-offset);">
+            <th style="padding:10px 14px; text-align:left; border-bottom:2px solid var(--color-border); font-weight:700;">물질</th>
+            <th style="padding:10px 14px; text-align:center; border-bottom:2px solid var(--color-border); font-weight:700;">상태</th>
+            <th style="padding:10px 14px; text-align:right; border-bottom:2px solid var(--color-border); font-weight:700;">ΔH°f (kJ/mol)</th>
+          </tr>
+        </thead>
+        <tbody id="enthalpyTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: 헤스의 법칙 ===== -->
+<section id="s3" class="section">
+  <h1 class="page-title">헤스의 법칙 (Hess's Law)</h1>
+  <p class="page-sub">반응 경로에 관계없이 전체 엔탈피 변화는 일정합니다. 직접 측정이 어려운 반응의 ΔH를 구해보세요.</p>
+
+  <div class="section-intro">
+    <div class="section-intro-icon">🔄</div>
+    <div>
+      <h2>헤스의 법칙</h2>
+      <p>어떤 반응의 엔탈피 변화는 <strong>반응 경로와 무관</strong>하며, 반응물과 생성물의 종류와 상태에만 의존합니다.<br>
+      여러 단계 반응의 ΔH를 더하거나 빼서 목표 반응의 ΔH를 구할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <!-- 헤스 법칙 탐구 -->
+  <div class="card">
+    <div class="card-title">🔬 헤스의 법칙 탐구 — CO₂ 생성 엔탈피</div>
+    <div class="card-desc">탄소를 CO₂로 직접 태우는 반응의 ΔH를, 두 단계 반응으로 구해봅니다.</div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="showTab('hess', 'h1', this)">에너지 경로 다이어그램</button>
+      <button class="tab-btn" onclick="showTab('hess', 'h2', this)">단계별 계산</button>
+      <button class="tab-btn" onclick="showTab('hess', 'h3', this)">직접 조합 실험</button>
+    </div>
+
+    <div id="h1" class="tab-panel active">
+      <div class="hess-diagram">
+        <!-- Row 1: 출발물질 -->
+        <div class="hess-box" style="grid-column:1; grid-row:1;">
+          C(s) + O₂(g)<br>
+          <span style="font-size:11px; color:var(--color-text-muted);">반응물</span>
+        </div>
+        <div style="grid-column:2; grid-row:1; display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center;">
+            <div style="font-size:20px; color:var(--color-primary);">⟶</div>
+            <div style="font-size:11px; color:var(--color-exo); font-family:var(--font-mono);">ΔH = -393 kJ/mol</div>
+            <div style="font-size:10px; color:var(--color-text-muted);">직접 반응</div>
+          </div>
+        </div>
+        <!-- Row 1: 생성물 -->
+        <div class="hess-box highlight" style="grid-column:3; grid-row:1;">
+          CO₂(g)<br>
+          <span style="font-size:11px; color:var(--color-text-muted);">생성물</span>
+        </div>
+        <!-- Row 2: 화살표 아래 -->
+        <div class="hess-arrow-v" style="grid-column:1; grid-row:2;">
+          <div style="font-size:20px; color:var(--color-endo);">↓</div>
+          <div style="font-size:10px; color:var(--color-endo); font-family:var(--font-mono);">반응 1: -111 kJ/mol</div>
+          <div style="font-size:9px; color:var(--color-text-muted);">C + ½O₂ → CO</div>
+        </div>
+        <div style="grid-column:2; grid-row:2;"></div>
+        <div class="hess-arrow-v" style="grid-column:3; grid-row:2; visibility:hidden;">.</div>
+        <!-- Row 3: 중간체 + 반응 2 -->
+        <div class="hess-box" style="grid-column:1; grid-row:3; border-color:var(--color-endo);">
+          CO(g) + ½O₂(g)<br>
+          <span style="font-size:11px; color:var(--color-endo);">중간체</span>
+        </div>
+        <div style="grid-column:2; grid-row:3; display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center;">
+            <div style="font-size:20px; color:var(--color-endo);">⟶</div>
+            <div style="font-size:11px; color:var(--color-exo); font-family:var(--font-mono);">ΔH₂ = -283 kJ/mol</div>
+            <div style="font-size:10px; color:var(--color-text-muted);">반응 2</div>
+          </div>
+        </div>
+        <div class="hess-box highlight" style="grid-column:3; grid-row:3;">
+          CO₂(g)<br>
+          <span style="font-size:11px; color:var(--color-text-muted);">생성물 (동일)</span>
+        </div>
+      </div>
+      <div class="result-box result-exo" style="margin-top:14px;">
+        <strong>ΔH (직접) = ΔH₁ + ΔH₂ = (−111) + (−283) = −393 kJ/mol</strong><br>
+        <span style="font-size:12px; opacity:0.85;">두 경로의 결과가 동일함 → 헤스의 법칙 성립 ✓</span>
+      </div>
+    </div>
+
+    <div id="h2" class="tab-panel">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <strong>목표 반응 확인</strong>
+          <p>구하고자 하는 반응: <code style="font-family:var(--font-mono); background:var(--color-surface-offset); padding:2px 6px; border-radius:4px;">C(s) + O₂(g) → CO₂(g) &nbsp; ΔH = ?</code></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <strong>주어진 반응식 준비</strong>
+          <p>반응 1: C(s) + ½O₂(g) → CO(g) &nbsp; ΔH₁ = −111 kJ/mol<br>
+          반응 2: CO(g) + ½O₂(g) → CO₂(g) &nbsp; ΔH₂ = −283 kJ/mol</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <strong>두 반응 더하기</strong>
+          <p>반응 1 + 반응 2 = C(s) + O₂(g) → CO₂(g)<br>
+          중간체 CO(g)는 좌우에서 상쇄됩니다.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <strong>ΔH 계산</strong>
+          <p>ΔH = ΔH₁ + ΔH₂ = (−111) + (−283) = <strong>−393 kJ/mol</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="h3" class="tab-panel">
+      <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:16px;">주어진 반응식을 조작(방향 전환 / 계수 배율)하여 목표 반응을 만들어보세요!</p>
+
+      <!-- 목표 반응 -->
+      <div style="background:var(--color-primary-highlight); border:1.5px solid var(--color-primary); border-radius:var(--radius-sm); padding:12px 16px; margin-bottom:16px;">
+        <div style="font-size:11px; font-weight:700; color:var(--color-primary); margin-bottom:4px; text-transform:uppercase;">목표 반응</div>
+        <div style="font-family:var(--font-mono); font-size:14px;">2C(s) + O₂(g) → 2CO(g) &nbsp;&nbsp; ΔH = ?</div>
+      </div>
+
+      <!-- 주어진 반응들 -->
+      <div id="hessManipulate">
+        <!-- 반응 A -->
+        <div class="card" style="box-shadow:none; margin-bottom:12px; padding:16px; border-color:var(--color-border);">
+          <div style="font-size:12px; font-weight:700; color:var(--color-text-muted); margin-bottom:8px;">반응 A (조작 가능)</div>
+          <div style="font-family:var(--font-mono); font-size:13px; margin-bottom:10px; color:var(--color-text-muted);">원래: C(s) + O₂(g) → CO₂(g) &nbsp; ΔH = −393 kJ/mol</div>
+          <div class="controls">
+            <div class="control-group">
+              <label>방향</label>
+              <select class="select-input" id="dirA" onchange="updateHessCalc()">
+                <option value="1">정반응 (→)</option>
+                <option value="-1">역반응 (←)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>계수 배율</label>
+              <select class="select-input" id="mulA" onchange="updateHessCalc()">
+                <option value="1">× 1</option>
+                <option value="2">× 2</option>
+                <option value="0.5">× ½</option>
+              </select>
+            </div>
+          </div>
+          <div class="formula-box" id="resultA">C(s) + O₂(g) → CO₂(g) &nbsp; ΔH = <span style="color:var(--color-exo)">-393 kJ/mol</span></div>
+        </div>
+
+        <!-- 반응 B -->
+        <div class="card" style="box-shadow:none; margin-bottom:12px; padding:16px; border-color:var(--color-border);">
+          <div style="font-size:12px; font-weight:700; color:var(--color-text-muted); margin-bottom:8px;">반응 B (조작 가능)</div>
+          <div style="font-family:var(--font-mono); font-size:13px; margin-bottom:10px; color:var(--color-text-muted);">원래: CO(g) + ½O₂(g) → CO₂(g) &nbsp; ΔH = −283 kJ/mol</div>
+          <div class="controls">
+            <div class="control-group">
+              <label>방향</label>
+              <select class="select-input" id="dirB" onchange="updateHessCalc()">
+                <option value="1">정반응 (→)</option>
+                <option value="-1">역반응 (←)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>계수 배율</label>
+              <select class="select-input" id="mulB" onchange="updateHessCalc()">
+                <option value="1">× 1</option>
+                <option value="2">× 2</option>
+                <option value="0.5">× ½</option>
+              </select>
+            </div>
+          </div>
+          <div class="formula-box" id="resultB">CO(g) + ½O₂(g) → CO₂(g) &nbsp; ΔH = <span style="color:var(--color-exo)">-283 kJ/mol</span></div>
+        </div>
+      </div>
+
+      <div id="hessCombineResult" class="result-box result-neutral">
+        합산 ΔH = <span id="hessTotalDH" style="font-family:var(--font-mono); font-weight:700;">0 kJ/mol</span>
+      </div>
+      <div id="hessCheck" style="display:none; margin-top:10px;" class="result-box result-exo">
+        🎉 정답! 목표 반응 2C(s) + O₂(g) → 2CO(g) 의 ΔH = <strong>−222 kJ/mol</strong>을 구했습니다!
+      </div>
+    </div>
+  </div>
+
+  <!-- 그래프형 헤스 법칙 -->
+  <div class="card">
+    <div class="card-title">📈 다양한 반응의 헤스 법칙 검증</div>
+    <div class="card-desc">반응을 선택하여 직접 경로와 간접 경로의 ΔH가 동일한지 확인하세요.</div>
+    <div class="controls">
+      <div class="control-group">
+        <label>검증할 반응</label>
+        <select class="select-input" id="hessVerifySelect" onchange="drawHessVerify()">
+          <option value="co2">C → CO → CO₂ (탄소 연소)</option>
+          <option value="water">H₂ + O → H₂O (물 생성)</option>
+          <option value="hcl">HCl 생성 반응</option>
+        </select>
+      </div>
+    </div>
+    <div class="diagram-wrap" style="height:280px;">
+      <canvas id="hessCanvas" height="280"></canvas>
+    </div>
+    <div id="hessVerifyResult" class="result-box result-neutral" style="margin-top:10px;"></div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: 확인 문제 ===== -->
+<section id="s4" class="section">
+  <h1 class="page-title">확인 문제</h1>
+  <p class="page-sub">배운 내용을 문제로 확인해 보세요.</p>
+
+  <div style="display:flex; align-items:center; gap:16px; margin-bottom:6px;">
+    <div style="flex:1;">
+      <div style="font-size:12px; color:var(--color-text-muted); margin-bottom:4px;">진행률</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="quizProgress" style="width:0%"></div></div>
+    </div>
+    <div style="font-size:14px; font-weight:700; color:var(--color-primary);" id="quizScore">0 / 6</div>
+  </div>
+  <div id="quizContainer"></div>
+  <div style="text-align:center; margin-top:20px;">
+    <button class="btn btn-outline" onclick="resetQuiz()">🔄 다시 풀기</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ==================== THEME ====================
+function toggleTheme() {
+  const html = document.documentElement;
+  const cur = html.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  const btn = document.querySelector('[data-theme-toggle]');
+  if (next === 'dark') {
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  } else {
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+  setTimeout(() => { drawEnergyDiagram(); drawHessVerify(); }, 50);
+}
+
+// ==================== SECTION NAV ====================
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  setTimeout(() => { drawEnergyDiagram(); drawHessVerify(); }, 50);
+}
+
+// ==================== TAB ====================
+function showTab(group, id, btn) {
+  const panels = document.querySelectorAll('#' + group + ' .tab-panel, [id^="' + id.slice(0,1) + '"].tab-panel');
+  // find all siblings
+  const parent = btn.closest('.card') || btn.parentElement.parentElement;
+  parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ==================== SECTION 1 DATA ====================
+const reactions = {
+  combustion: { name: 'C(s) + O₂(g) → CO₂(g)', dH: -393 },
+  neutralization: { name: 'HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)', dH: -57 },
+  vaporization: { name: 'H₂O(l) → H₂O(g)', dH: 44 },
+  formation_water: { name: 'H₂(g) + ½O₂(g) → H₂O(l)', dH: -286 },
+  custom: { name: 'A + B → C + D', dH: 0 }
+};
+
+function getCSS(v) {
+  return getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+}
+
+function onReactionChange() {
+  const sel = document.getElementById('reactionSelect').value;
+  const r = reactions[sel];
+  const customWrap = document.getElementById('customNameWrap');
+  customWrap.style.display = sel === 'custom' ? 'block' : 'none';
+  const dH = r.dH;
+  document.getElementById('deltaHSlider').value = dH;
+  document.getElementById('deltaHInput').value = dH;
+  updateFormula(sel === 'custom' ? document.getElementById('customName').value : r.name, dH);
+  drawEnergyDiagram();
+}
+
+function onSliderChange() {
+  const v = +document.getElementById('deltaHSlider').value;
+  document.getElementById('deltaHInput').value = v;
+  const sel = document.getElementById('reactionSelect').value;
+  const r = reactions[sel];
+  updateFormula(sel === 'custom' ? document.getElementById('customName').value : r.name, v);
+  drawEnergyDiagram();
+}
+
+function onDeltaHInputChange() {
+  let v = +document.getElementById('deltaHInput').value;
+  v = Math.max(-800, Math.min(800, v));
+  document.getElementById('deltaHSlider').value = v;
+  document.getElementById('deltaHInput').value = v;
+  const sel = document.getElementById('reactionSelect').value;
+  const r = reactions[sel];
+  updateFormula(sel === 'custom' ? document.getElementById('customName').value : r.name, v);
+  drawEnergyDiagram();
+}
+
+function updateFormula(name, dH) {
+  const color = dH < 0 ? 'var(--color-exo)' : dH > 0 ? 'var(--color-endo)' : 'var(--color-text-muted)';
+  const sign = dH > 0 ? '+' : '';
+  document.getElementById('currentFormula').innerHTML =
+    name + ' &nbsp; ΔH = <span style="color:' + color + '; font-weight:700;">' + sign + dH + ' kJ/mol</span>';
+  document.getElementById('dHDisplay').textContent = sign + dH + ' kJ/mol';
+  document.getElementById('dHDisplay').style.color = color;
+
+  const typeBox = document.getElementById('reactionType');
+  if (dH < 0) {
+    typeBox.className = 'result-box result-exo';
+    typeBox.innerHTML = '🔥 <strong>발열 반응</strong>: 에너지를 방출합니다. 생성물이 반응물보다 에너지가 낮습니다.';
+  } else if (dH > 0) {
+    typeBox.className = 'result-box result-endo';
+    typeBox.innerHTML = '❄️ <strong>흡열 반응</strong>: 에너지를 흡수합니다. 생성물이 반응물보다 에너지가 높습니다.';
+  } else {
+    typeBox.className = 'result-box result-neutral';
+    typeBox.innerHTML = '⚖️ <strong>ΔH = 0</strong>: 에너지 변화 없음';
+  }
+}
+
+// ==================== ENERGY DIAGRAM ====================
+function drawEnergyDiagram() {
+  const canvas = document.getElementById('energyCanvas');
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.parentElement.clientWidth;
+  const H = 260;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const bg = isDark ? '#1e2230' : '#f9fafc';
+  const textColor = isDark ? '#8892a8' : '#6b7490';
+  const textMain = isDark ? '#e2e6f0' : '#1a1e2e';
+  const lineColor = isDark ? '#2e3448' : '#dde2ef';
+  const exoColor = '#7c3aed';
+  const endoColor = '#0891b2';
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // get current dH
+  const dH = +document.getElementById('deltaHInput').value;
+  const isExo = dH < 0;
+  const accentColor = dH < 0 ? exoColor : dH > 0 ? endoColor : textColor;
+
+  // positions
+  const pad = 48;
+  const midY = H / 2;
+  const reactY = dH >= 0 ? H * 0.25 : H * 0.35;
+  const prodY = dH >= 0 ? H * 0.35 + Math.abs(dH) / 800 * (H * 0.5) : H * 0.35 - Math.abs(dH) / 800 * (H * 0.5);
+  const clampedProdY = Math.max(H * 0.12, Math.min(H * 0.82, prodY));
+  const reactX = pad;
+  const prodX = W - pad - 80;
+
+  // Y-axis label
+  ctx.save();
+  ctx.translate(18, H / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '12px Noto Sans KR, sans-serif';
+  ctx.fillStyle = textColor;
+  ctx.textAlign = 'center';
+  ctx.fillText('엔탈피 H (상대값)', 0, 0);
+  ctx.restore();
+
+  // Horizontal guide lines
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = lineColor;
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad + 5, reactY); ctx.lineTo(W - pad, reactY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad + 5, clampedProdY); ctx.lineTo(W - pad, clampedProdY); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Reactant platform
+  ctx.strokeStyle = '#6b7490';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(reactX, reactY); ctx.lineTo(reactX + 100, reactY); ctx.stroke();
+  ctx.font = 'bold 13px Noto Sans KR, sans-serif';
+  ctx.fillStyle = textMain;
+  ctx.fillText('반응물', reactX, reactY - 10);
+
+  // Product platform
+  ctx.strokeStyle = accentColor;
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(prodX, clampedProdY); ctx.lineTo(prodX + 80, clampedProdY); ctx.stroke();
+  ctx.fillStyle = accentColor;
+  ctx.fillText('생성물', prodX, clampedProdY - 10);
+
+  // Arrow for ΔH
+  const arrowX = W / 2;
+  ctx.strokeStyle = accentColor;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(arrowX, reactY);
+  ctx.lineTo(arrowX, clampedProdY + (clampedProdY > reactY ? -10 : 10));
+  ctx.stroke();
+  // arrowhead
+  const dir = clampedProdY > reactY ? 1 : -1;
+  ctx.fillStyle = accentColor;
+  ctx.beginPath();
+  ctx.moveTo(arrowX, clampedProdY);
+  ctx.lineTo(arrowX - 7, clampedProdY - dir * 14);
+  ctx.lineTo(arrowX + 7, clampedProdY - dir * 14);
+  ctx.closePath(); ctx.fill();
+
+  // ΔH label
+  const sign = dH > 0 ? '+' : '';
+  ctx.font = 'bold 14px JetBrains Mono, monospace';
+  ctx.fillStyle = accentColor;
+  ctx.textAlign = 'center';
+  ctx.fillText('ΔH = ' + sign + dH + ' kJ/mol', arrowX, (reactY + clampedProdY) / 2 + 5);
+
+  // Type label
+  ctx.font = '12px Noto Sans KR, sans-serif';
+  ctx.fillStyle = accentColor;
+  ctx.textAlign = 'center';
+  if (dH < 0) ctx.fillText('▼ 발열 반응 (exothermic)', arrowX, H - 12);
+  else if (dH > 0) ctx.fillText('▲ 흡열 반응 (endothermic)', arrowX, H - 12);
+  else ctx.fillText('= 에너지 변화 없음', arrowX, H - 12);
+}
+
+// Coeff Demo
+function updateCoeffDemo() {
+  const n = +document.getElementById('coeffSlider').value;
+  document.getElementById('coeffVal').textContent = '× ' + n;
+  const baseReaction = 'C(s) + O₂(g) → CO₂(g)';
+  const baseDH = -393;
+  const newDH = baseDH * n;
+  const sign = newDH > 0 ? '+' : '';
+  const coeff = n === 1 ? '' : (n % 1 === 0 ? n : n);
+
+  let lhs, rhs;
+  if (n === 1) { lhs = 'C(s) + O₂(g)'; rhs = 'CO₂(g)'; }
+  else if (n === 2) { lhs = '2C(s) + 2O₂(g)'; rhs = '2CO₂(g)'; }
+  else if (n === 0.5) { lhs = '½C(s) + ½O₂(g)'; rhs = '½CO₂(g)'; }
+  else if (n === 3) { lhs = '3C(s) + 3O₂(g)'; rhs = '3CO₂(g)'; }
+  else if (n === 4) { lhs = '4C(s) + 4O₂(g)'; rhs = '4CO₂(g)'; }
+  else { lhs = n + 'C(s) + ' + n + 'O₂(g)'; rhs = n + 'CO₂(g)'; }
+
+  document.getElementById('coeffDemoResult').innerHTML =
+    lhs + ' → ' + rhs + ' &nbsp; ΔH = <span style="color:var(--color-primary); font-weight:700;">' + sign + newDH.toFixed(1) + ' kJ/mol</span>';
+}
+
+// ==================== SECTION 2: ENTHALPY TABLE ====================
+const enthalpyData = [
+  { name: 'H₂O', state: '(l)', dHf: -286, color:'#e0f2fe' },
+  { name: 'H₂O', state: '(g)', dHf: -242, color:'#e0f2fe' },
+  { name: 'CO₂', state: '(g)', dHf: -394, color:'#f0fdf4' },
+  { name: 'CO', state: '(g)', dHf: -111, color:'#f0fdf4' },
+  { name: 'CH₄', state: '(g)', dHf: -75, color:'#fef9c3' },
+  { name: 'C₂H₅OH', state: '(l)', dHf: -278, color:'#fef9c3' },
+  { name: 'HCl', state: '(g)', dHf: -92, color:'#ede9fe' },
+  { name: 'NH₃', state: '(g)', dHf: -46, color:'#ede9fe' },
+  { name: 'C', state: '(s, 흑연)', dHf: 0, color:'#f3f4f6' },
+  { name: 'H₂', state: '(g)', dHf: 0, color:'#f3f4f6' },
+  { name: 'O₂', state: '(g)', dHf: 0, color:'#f3f4f6' },
+  { name: 'N₂', state: '(g)', dHf: 0, color:'#f3f4f6' },
+];
+
+function buildEnthalpyTable() {
+  const tbody = document.getElementById('enthalpyTable');
+  enthalpyData.forEach(d => {
+    const tr = document.createElement('tr');
+    const sign = d.dHf > 0 ? '+' : '';
+    const color = d.dHf < 0 ? '#7c3aed' : d.dHf > 0 ? '#0891b2' : '#6b7490';
+    tr.innerHTML = `
+      <td style="padding:9px 14px; border-bottom:1px solid var(--color-divider); font-family:var(--font-mono); font-size:13px;">${d.name}</td>
+      <td style="padding:9px 14px; border-bottom:1px solid var(--color-divider); text-align:center; font-family:var(--font-mono); font-size:12px; color:var(--color-text-muted);">${d.state}</td>
+      <td style="padding:9px 14px; border-bottom:1px solid var(--color-divider); text-align:right; font-family:var(--font-mono); font-weight:700; color:${color};">${sign}${d.dHf}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// Reactant/Product builder
+let reactants = [{ compound: 'H₂(g)', coeff: 1, dHf: 0 }];
+let products = [{ compound: 'H₂O(l)', coeff: 1, dHf: -286 }];
+
+const compoundOptions = ['H₂O(l)', 'H₂O(g)', 'CO₂(g)', 'CO(g)', 'CH₄(g)', 'C₂H₅OH(l)', 'HCl(g)', 'NH₃(g)', 'C(s)', 'H₂(g)', 'O₂(g)', 'N₂(g)', 'Cl₂(g)'];
+const compoundDHf = { 'H₂O(l)':-286, 'H₂O(g)':-242, 'CO₂(g)':-394, 'CO(g)':-111, 'CH₄(g)':-75, 'C₂H₅OH(l)':-278, 'HCl(g)':-92, 'NH₃(g)':-46, 'C(s)':0, 'H₂(g)':0, 'O₂(g)':0, 'N₂(g)':0, 'Cl₂(g)':0 };
+
+function renderCompoundList(arr, containerId, isProduct) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  arr.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'display:flex; gap:8px; align-items:center; margin-bottom:8px;';
+    div.innerHTML = `
+      <select class="select-input" style="flex:1;" onchange="updateCompound('${isProduct?'p':'r'}', ${i}, 'compound', this.value)">
+        ${compoundOptions.map(c => `<option value="${c}" ${c===item.compound?'selected':''}>${c}</option>`).join('')}
+      </select>
+      <input type="number" class="input-num" style="width:52px;" value="${item.coeff}" min="0.5" step="0.5" onchange="updateCompound('${isProduct?'p':'r'}', ${i}, 'coeff', +this.value)">
+      <button style="background:var(--color-error-highlight); border:none; border-radius:4px; color:var(--color-error); padding:4px 8px; font-size:13px; cursor:pointer;" onclick="removeCompound('${isProduct?'p':'r'}', ${i})">×</button>`;
+    container.appendChild(div);
+  });
+}
+
+function updateCompound(type, i, field, val) {
+  const arr = type === 'r' ? reactants : products;
+  if (field === 'compound') {
+    arr[i].compound = val;
+    arr[i].dHf = compoundDHf[val] ?? 0;
+  } else {
+    arr[i].coeff = val;
+  }
+}
+
+function addReactant() { reactants.push({compound:'O₂(g)',coeff:1,dHf:0}); renderCompoundList(reactants,'reactantList',false); }
+function addProduct() { products.push({compound:'CO₂(g)',coeff:1,dHf:-394}); renderCompoundList(products,'productList',true); }
+function removeCompound(type, i) {
+  if (type === 'r') { reactants.splice(i,1); renderCompoundList(reactants,'reactantList',false); }
+  else { products.splice(i,1); renderCompoundList(products,'productList',true); }
+}
+
+function calcEnthalpy() {
+  let sumProd = 0, sumReact = 0;
+  products.forEach(p => sumProd += (compoundDHf[p.compound] ?? 0) * p.coeff);
+  reactants.forEach(r => sumReact += (compoundDHf[r.compound] ?? 0) * r.coeff);
+  const dH = sumProd - sumReact;
+  const sign = dH > 0 ? '+' : '';
+  document.getElementById('calcDeltaH').textContent = sign + dH.toFixed(1) + ' kJ/mol';
+
+  const resultBox = document.getElementById('calcResult');
+  resultBox.style.display = 'block';
+  if (dH < 0) { resultBox.className = 'result-box result-exo'; resultBox.innerHTML = '🔥 <strong>발열 반응</strong> (ΔH < 0): 열을 방출합니다.'; }
+  else if (dH > 0) { resultBox.className = 'result-box result-endo'; resultBox.innerHTML = '❄️ <strong>흡열 반응</strong> (ΔH > 0): 열을 흡수합니다.'; }
+  else { resultBox.className = 'result-box result-neutral'; resultBox.innerHTML = '⚖️ ΔH = 0'; }
+
+  const stepsDiv = document.getElementById('calcSteps');
+  stepsDiv.style.display = 'block';
+  let steps = '<strong>ΔH°rxn = Σ ΔH°f(생성물) − Σ ΔH°f(반응물)</strong><br><br>';
+  steps += '생성물: ' + products.map(p => p.coeff + ' × (' + (compoundDHf[p.compound]??0) + ')').join(' + ') + ' = ' + sumProd.toFixed(1) + ' kJ/mol<br>';
+  steps += '반응물: ' + reactants.map(r => r.coeff + ' × (' + (compoundDHf[r.compound]??0) + ')').join(' + ') + ' = ' + sumReact.toFixed(1) + ' kJ/mol<br>';
+  steps += '<strong>ΔH = ' + sumProd.toFixed(1) + ' − (' + sumReact.toFixed(1) + ') = ' + sign + dH.toFixed(1) + ' kJ/mol</strong>';
+  document.getElementById('calcStepsContent').innerHTML = steps;
+}
+
+// ==================== HESS MANIPULATION ====================
+const hessReactions = {
+  A: { fwd: { lhs:'C(s) + O₂(g)', rhs:'CO₂(g)', dH:-393 }, rev: { lhs:'CO₂(g)', rhs:'C(s) + O₂(g)', dH:393 } },
+  B: { fwd: { lhs:'CO(g) + ½O₂(g)', rhs:'CO₂(g)', dH:-283 }, rev: { lhs:'CO₂(g)', rhs:'CO(g) + ½O₂(g)', dH:283 } }
+};
+
+function updateHessCalc() {
+  const dirA = +document.getElementById('dirA').value;
+  const mulA = +document.getElementById('mulA').value;
+  const dirB = +document.getElementById('dirB').value;
+  const mulB = +document.getElementById('mulB').value;
+
+  const rA = dirA === 1 ? hessReactions.A.fwd : hessReactions.A.rev;
+  const rB = dirB === 1 ? hessReactions.B.fwd : hessReactions.B.rev;
+
+  const dhA = rA.dH * mulA;
+  const dhB = rB.dH * mulB;
+  const total = dhA + dhB;
+
+  const mulLabel = n => n === 0.5 ? '½' : n === 1 ? '' : n;
+  const formatLHS = (lhs, n) => n === 1 ? lhs : n === 2 ? lhs.replace(/(?<!\d)(\d*)/g, m => m ? String(+m*2) : '').replace(/^/, '2').split('+').map(s=>s.trim()).join(' + ') : lhs;
+
+  const colorA = dhA < 0 ? 'var(--color-exo)' : 'var(--color-endo)';
+  const colorB = dhB < 0 ? 'var(--color-exo)' : 'var(--color-endo)';
+  const signA = dhA > 0 ? '+' : '';
+  const signB = dhB > 0 ? '+' : '';
+  document.getElementById('resultA').innerHTML = rA.lhs + ' → ' + rA.rhs + ' &nbsp; ΔH = <span style="color:' + colorA + '; font-weight:700;">' + signA + dhA.toFixed(0) + ' kJ/mol</span>';
+  document.getElementById('resultB').innerHTML = rB.lhs + ' → ' + rB.rhs + ' &nbsp; ΔH = <span style="color:' + colorB + '; font-weight:700;">' + signB + dhB.toFixed(0) + ' kJ/mol</span>';
+
+  const signT = total > 0 ? '+' : '';
+  const resultBox = document.getElementById('hessCombineResult');
+  resultBox.className = 'result-box ' + (total < 0 ? 'result-exo' : total > 0 ? 'result-endo' : 'result-neutral');
+  document.getElementById('hessTotalDH').textContent = signT + total.toFixed(0) + ' kJ/mol';
+  resultBox.innerHTML = '합산 ΔH = <span style="font-family:var(--font-mono); font-weight:700; font-size:16px;">' + signT + total.toFixed(0) + ' kJ/mol</span>';
+
+  const check = document.getElementById('hessCheck');
+  if (Math.abs(total - (-222)) < 0.5) {
+    check.style.display = 'block';
+    check.className = 'result-box result-exo';
+  } else {
+    check.style.display = 'none';
+  }
+}
+
+// ==================== HESS VERIFY DIAGRAM ====================
+const hessVerifyData = {
+  co2: {
+    title: '탄소 → CO₂ (두 경로)',
+    direct: { label: '직접: C + O₂ → CO₂', dH: -393 },
+    step1: { label: '① C + ½O₂ → CO', dH: -111 },
+    step2: { label: '② CO + ½O₂ → CO₂', dH: -283 },
+    reactant: 'C(s) + O₂(g)', middle: 'CO(g) + ½O₂(g)', product: 'CO₂(g)'
+  },
+  water: {
+    title: '수소 → H₂O (두 경로)',
+    direct: { label: '직접: H₂ + ½O₂ → H₂O(l)', dH: -286 },
+    step1: { label: '① H₂ + ½O₂ → H₂O(g)', dH: -242 },
+    step2: { label: '② H₂O(g) → H₂O(l)', dH: -44 },
+    reactant: 'H₂(g) + ½O₂(g)', middle: 'H₂O(g)', product: 'H₂O(l)'
+  },
+  hcl: {
+    title: 'HCl 생성 (두 경로)',
+    direct: { label: '직접: ½H₂ + ½Cl₂ → HCl', dH: -92 },
+    step1: { label: '① H₂ + Cl₂ → 2HCl (×½)', dH: -92 },
+    step2: { label: '② (확인용)', dH: 0 },
+    reactant: '½H₂(g) + ½Cl₂(g)', middle: '중간체', product: 'HCl(g)'
+  }
+};
+
+function drawHessVerify() {
+  const canvas = document.getElementById('hessCanvas');
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.parentElement.clientWidth;
+  const H = 280;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const bg = isDark ? '#1e2230' : '#f9fafc';
+  const textMain = isDark ? '#e2e6f0' : '#1a1e2e';
+  const textMuted = isDark ? '#8892a8' : '#6b7490';
+  const lineColor = isDark ? '#2e3448' : '#dde2ef';
+  const exoColor = '#7c3aed';
+  const endoColor = '#0891b2';
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const sel = document.getElementById('hessVerifySelect').value;
+  const data = hessVerifyData[sel];
+
+  const pad = 30;
+  const levels = [H * 0.15, H * 0.5, H * 0.85];
+  const blockW = 120;
+  const xs = [pad, W / 2 - blockW / 2, W - pad - blockW];
+
+  // Helper: draw block
+  function drawBlock(x, y, label, color, accent) {
+    const bh = 36;
+    ctx.fillStyle = accent || (isDark ? '#252a38' : '#fff');
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    roundRect(ctx, x, y - bh/2, blockW, bh, 8);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.font = 'bold 11px Noto Sans KR, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, x + blockW/2, y + 4);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
+    ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+    ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
+    ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r);
+    ctx.closePath();
+  }
+
+  // Draw the three energy levels
+  const reactY = H * 0.18;
+  const midY = H * 0.52;
+  const prodY = H * 0.82;
+
+  // Reactant
+  drawBlock(xs[0], reactY, data.reactant.length > 14 ? data.reactant.slice(0,14)+'…' : data.reactant, exoColor, isDark ? '#3b1f6e' : '#ede9fe');
+
+  // Middle
+  drawBlock(xs[1], midY, data.middle, endoColor, isDark ? '#0e4d5c' : '#cffafe');
+
+  // Product
+  drawBlock(xs[2], prodY, data.product, exoColor, isDark ? '#3b1f6e' : '#ede9fe');
+
+  // Direct arrow (top to bottom, right side)
+  const ax = xs[2] + blockW / 2;
+  ctx.strokeStyle = exoColor;
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([6,4]);
+  ctx.beginPath();
+  ctx.moveTo(xs[0] + blockW, reactY);
+  ctx.bezierCurveTo(xs[0] + blockW + 40, reactY, xs[2] - 30, prodY, xs[2], prodY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = exoColor;
+  ctx.font = '11px JetBrains Mono, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('직접: ' + data.direct.dH + ' kJ/mol', W * 0.75, (reactY + prodY)/2);
+
+  // Step 1 arrow: reactant → middle
+  ctx.strokeStyle = endoColor;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  const s1x1 = xs[0] + blockW / 2;
+  const s1x2 = xs[1] + blockW / 2;
+  ctx.moveTo(s1x1, reactY + 18);
+  ctx.lineTo(s1x2, midY - 18);
+  ctx.stroke();
+  // arrowhead
+  const ang1 = Math.atan2(midY - 18 - reactY - 18, s1x2 - s1x1);
+  ctx.fillStyle = endoColor;
+  ctx.beginPath();
+  ctx.translate(s1x2, midY - 18);
+  ctx.rotate(ang1);
+  ctx.moveTo(0,0); ctx.lineTo(-10,-5); ctx.lineTo(-10,5); ctx.closePath(); ctx.fill();
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.font = '11px JetBrains Mono, monospace';
+  ctx.fillStyle = endoColor;
+  ctx.textAlign = 'center';
+  ctx.fillText(data.step1.dH + ' kJ', (s1x1+s1x2)/2 - 20, (reactY+midY)/2);
+
+  // Step 2 arrow: middle → product
+  ctx.strokeStyle = endoColor;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  const s2x1 = xs[1] + blockW / 2;
+  const s2x2 = xs[2] + blockW / 2;
+  ctx.moveTo(s2x1, midY + 18);
+  ctx.lineTo(s2x2, prodY - 18);
+  ctx.stroke();
+  const ang2 = Math.atan2(prodY - 18 - midY - 18, s2x2 - s2x1);
+  ctx.fillStyle = endoColor;
+  ctx.beginPath();
+  ctx.translate(s2x2, prodY - 18);
+  ctx.rotate(ang2);
+  ctx.moveTo(0,0); ctx.lineTo(-10,-5); ctx.lineTo(-10,5); ctx.closePath(); ctx.fill();
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle = endoColor;
+  ctx.textAlign = 'center';
+  ctx.fillText(data.step2.dH + ' kJ', (s2x1+s2x2)/2 - 20, (midY+prodY)/2);
+
+  // Update result text
+  const indirectTotal = data.step1.dH + data.step2.dH;
+  const verified = Math.abs(indirectTotal - data.direct.dH) < 1;
+  const box = document.getElementById('hessVerifyResult');
+  box.className = 'result-box ' + (verified ? 'result-exo' : 'result-endo');
+  box.innerHTML = `직접 경로: <strong>${data.direct.dH} kJ/mol</strong> &nbsp;|&nbsp; 
+    간접 경로: ${data.step1.dH} + ${data.step2.dH} = <strong>${indirectTotal} kJ/mol</strong><br>
+    ${verified ? '✓ 두 경로의 ΔH가 동일합니다 — 헤스의 법칙 성립!' : '⚠ 경로가 다르면 ΔH도 달라집니다.'}`;
+}
+
+// ==================== QUIZ ====================
+const quizData = [
+  {
+    q: 'C(s) + O₂(g) → CO₂(g) ΔH = −393 kJ/mol 에서 이 반응의 종류는?',
+    opts: ['발열 반응', '흡열 반응', '중화 반응', '산화 반응'],
+    ans: 0,
+    exp: 'ΔH < 0이므로 에너지를 방출하는 발열 반응입니다. 연소 반응은 대표적인 발열 반응입니다.'
+  },
+  {
+    q: 'H₂O(l) → H₂O(g) ΔH = +44 kJ/mol 에서 역반응(기체→액체)의 ΔH는?',
+    opts: ['+44 kJ/mol', '−44 kJ/mol', '+88 kJ/mol', '0 kJ/mol'],
+    ans: 1,
+    exp: '역반응의 ΔH는 부호만 반대가 됩니다. 따라서 H₂O(g) → H₂O(l) ΔH = −44 kJ/mol'
+  },
+  {
+    q: 'N₂(g) + O₂(g) → 2NO(g) ΔH = +181 kJ/mol 일 때, ½N₂(g) + ½O₂(g) → NO(g) 의 ΔH는?',
+    opts: ['+181 kJ/mol', '+90.5 kJ/mol', '−181 kJ/mol', '−90.5 kJ/mol'],
+    ans: 1,
+    exp: '계수를 ½배 하면 ΔH도 ½배가 됩니다. 181 × ½ = 90.5 kJ/mol'
+  },
+  {
+    q: '헤스의 법칙에 따르면 반응 엔탈피는 무엇에 의해 결정되나요?',
+    opts: ['반응 경로', '반응 속도', '반응물과 생성물의 종류와 상태', '촉매의 유무'],
+    ans: 2,
+    exp: '헤스의 법칙: 반응 엔탈피는 경로와 무관하며, 반응물과 생성물의 종류와 상태에만 의존합니다.'
+  },
+  {
+    q: '다음 중 표준 생성 엔탈피(ΔH°f)가 0인 것은?',
+    opts: ['H₂O(l)', 'CO₂(g)', 'H₂(g)', 'NH₃(g)'],
+    ans: 2,
+    exp: '표준 상태의 단체 원소(가장 안정한 상태)의 표준 생성 엔탈피는 0으로 정의합니다. H₂(g)는 수소의 표준 상태입니다.'
+  },
+  {
+    q: '반응 1: A → B  ΔH₁ = −100 kJ/mol
+반응 2: B → C  ΔH₂ = +60 kJ/mol
+헤스의 법칙으로 A → C 의 ΔH를 구하면?',
+    opts: ['−160 kJ/mol', '+160 kJ/mol', '−40 kJ/mol', '+40 kJ/mol'],
+    ans: 2,
+    exp: 'ΔH = ΔH₁ + ΔH₂ = (−100) + (+60) = −40 kJ/mol
+중간체 B가 상쇄됩니다.'
+  }
+];
+
+let quizAnswered = [];
+
+function buildQuiz() {
+  quizAnswered = new Array(quizData.length).fill(null);
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  quizData.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.id = 'quiz_' + qi;
+    const qText = q.q.replace(/
+/g, '<br>');
+    div.innerHTML = `
+      <div style="font-size:12px; font-weight:700; color:var(--color-text-muted); margin-bottom:8px;">문제 ${qi+1}</div>
+      <div style="font-size:15px; font-weight:600; margin-bottom:16px; line-height:1.7; font-family:var(--font-mono);">${qText}</div>
+      ${q.opts.map((o, oi) => `<button class="quiz-option" id="qo_${qi}_${oi}" onclick="answerQuiz(${qi}, ${oi})">${o}</button>`).join('')}
+      <div class="quiz-feedback" id="qf_${qi}"></div>`;
+    container.appendChild(div);
+  });
+  updateQuizScore();
+}
+
+function answerQuiz(qi, oi) {
+  if (quizAnswered[qi] !== null) return;
+  quizAnswered[qi] = oi;
+  const correct = quizData[qi].ans;
+  for (let i = 0; i < quizData[qi].opts.length; i++) {
+    const btn = document.getElementById('qo_' + qi + '_' + i);
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === oi) btn.classList.add('wrong');
+  }
+  const fb = document.getElementById('qf_' + qi);
+  fb.classList.add('show');
+  if (oi === correct) {
+    fb.className = 'quiz-feedback show correct';
+    fb.textContent = '✓ 정답! ' + quizData[qi].exp;
+  } else {
+    fb.className = 'quiz-feedback show wrong';
+    fb.textContent = '✗ 오답. ' + quizData[qi].exp;
+  }
+  updateQuizScore();
+}
+
+function updateQuizScore() {
+  const answered = quizAnswered.filter(a => a !== null).length;
+  const correct = quizAnswered.filter((a, i) => a === quizData[i].ans).length;
+  document.getElementById('quizScore').textContent = correct + ' / ' + quizData.length;
+  document.getElementById('quizProgress').style.width = (answered / quizData.length * 100) + '%';
+}
+
+function resetQuiz() { buildQuiz(); }
+
+// ==================== INIT ====================
+window.addEventListener('load', () => {
+  drawEnergyDiagram();
+  buildEnthalpyTable();
+  renderCompoundList(reactants, 'reactantList', false);
+  renderCompoundList(products, 'productList', true);
+  buildQuiz();
+  drawHessVerify();
+  updateHessCalc();
+  updateCoeffDemo();
+});
+
+window.addEventListener('resize', () => {
+  drawEnergyDiagram();
+  drawHessVerify();
+});
+</script>
+</body>
+</html>
